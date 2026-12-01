@@ -1,0 +1,1 @@
+{"name":"tarunotsav-api","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vercel dev","start":"node local.js"},"dependencies":{"bcryptjs":"^2.4.3","bwip-js":"^4.5.1","cors":"^2.8.5","express":"^4.21.2","jsonwebtoken":"^9.0.2","mongoose":"^8.9.5","serverless-http":"^3.2.0"},"devDependencies":{"vercel":"^39.2.2"}}
