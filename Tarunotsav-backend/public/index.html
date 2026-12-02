@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarunotsav API — Status</title>
+<style>
+:root{color-scheme:dark}body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 110%,#3a1004,#090302 60%);color:#fff1e0;font:600 18px system-ui,sans-serif;display:grid;place-items:center;padding:1rem}
+.box{width:min(640px,100%);border:1px solid #4a1d0a;border-radius:18px;padding:1.4rem;background:#150805ee}
+h1{margin:0 0 .2rem;color:#ffc23a;font-size:1.8rem}p{color:#c9987a;margin:.2rem 0 1rem}
+.r{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px dashed #4a1d0a}.r small{color:#c9987a;display:block;font-weight:500}
+.ok{color:#5dff9a}.bad{color:#ff5a3d}.wait{color:#c9987a}
+button{margin-top:1rem;font:700 1rem system-ui;padding:.7em 1.6em;border:0;border-radius:10px;background:linear-gradient(135deg,#ffc23a,#ff6a00);color:#1a0600;cursor:pointer}
+</style></head><body><div class="box">
+<h1>🔥 Tarunotsav API</h1><p>Self-test: runs live checks against this backend.</p>
+<div id="rows"></div><button onclick="run()">RUN TEST AGAIN</button></div>
+<script>
+const T=[
+ ['Backend running','/api/health',j=>j.ok===true,'Backend is up'],
+ ['MongoDB connected','/api/health',j=>j.db===true,'Database reachable. If red: check MONGODB_URI env var and Atlas → Network Access (allow 0.0.0.0/0)'],
+ ['Events load','/api/events',j=>Array.isArray(j),'Events collection readable (4 default events are created on first call)'],
+ ['Settings load','/api/settings',j=>typeof j.regOpen==='boolean','Settings readable'],
+ ['Protected data is locked','/api/registrations',(j,s)=>s===401,'Registrations correctly refuse anonymous access'],
+ ['Admin login endpoint','/api/login',(j,s)=>s===405,'Login endpoint is deployed']
+];
+async function run(){const R=document.getElementById('rows');R.innerHTML='';
+ for(const [n,u,ok,hint] of T){const d=document.createElement('div');d.className='r';d.innerHTML=`<div>${n}<small></small></div><b class="wait">…</b>`;R.append(d);
+  try{const r=await fetch(u),j=await r.json().catch(()=>({}));const g=ok(j,r.status);d.querySelector('b').textContent=g?'✔ OK':'✘ FAIL';d.querySelector('b').className=g?'ok':'bad';d.querySelector('small').textContent=g?hint.split('.')[0]:hint+' (HTTP '+r.status+(j.error?': '+j.error:'')+')'}
+  catch(e){d.querySelector('b').textContent='✘ FAIL';d.querySelector('b').className='bad';d.querySelector('small').textContent='Could not reach '+u+' — is the "api" folder at the root of the deployed repo?'}}}
+run();
+</script></body></html>

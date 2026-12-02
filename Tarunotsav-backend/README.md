@@ -8,3 +8,7 @@ Roles: Main admin (ADMIN_PASSWORD, leave username empty) and event Heads (create
 
 Your MongoDB Atlas link is already inside the included .env. On Vercel, paste the .env contents into Environment Variables (first Key box).
 Atlas -> Network Access -> allow 0.0.0.0/0. Health check: /api/health  ->  {"ok":true,"db":true}
+
+## Self-test page
+Open the backend's root URL (https://YOUR-API.vercel.app/) — it runs 6 live checks (backend, MongoDB, events, settings, security, login) and shows green/red.
+If the root shows 404 / all red: the repo root must contain the folders `api/` and `public/` plus package.json (not a parent folder that contains them).
